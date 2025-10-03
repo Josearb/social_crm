@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Página de clientes -->
+    <template id="website_customers_page" name="Our Customers">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <h1>Our Valued Customers</h1>
+                <p>Discover our amazing customers and connect with them on social media.</p>
+
+                <!-- Formulario de búsqueda -->
+                <form action="/our-customers" method="get" class="row mb-4">
+                    <div class="col-md-6">
+                        <input type="text" name="search" class="form-control"
+                               t-att-value="search"
+                               placeholder="Search customers by name or social accounts..."/>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+
+                <!-- Lista de clientes -->
+                <div class="row" id="customersList">
+                    <t t-foreach="customers" t-as="customer">
+                        <div class="col-md-4 mb-4 customer-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <t t-esc="customer.name"/>
+                                        <t t-if="customer.profile_complete">
+                                            <span class="fa fa-check-circle text-success"
+                                                  title="Complete Profile"/>
+                                        </t>
+                                    </h5>
+
+                                    <!-- Enlaces a redes sociales -->
+                                    <div class="social-links mt-3">
+                                        <t t-if="customer.facebook_url">
+                                            <a t-att-href="customer.facebook_url"
+                                               target="_blank" class="btn btn-outline-primary btn-sm me-1">
+                                                <span class="fa fa-facebook"/> Facebook
+                                            </a>
+                                        </t>
+                                        <t t-if="customer.linkedin_url">
+                                            <a t-att-href="customer.linkedin_url"
+                                               target="_blank" class="btn btn-outline-primary btn-sm me-1">
+                                                <span class="fa fa-linkedin"/> LinkedIn
+                                            </a>
+                                        </t>
+                                        <t t-if="customer.twitter_url">
+                                            <a t-att-href="customer.twitter_url"
+                                               target="_blank" class="btn btn-outline-primary btn-sm me-1">
+                                                <span class="fa fa-twitter"/> Twitter
+                                            </a>
+                                        </t>
+                                        <t t-if="not customer.facebook_url and not customer.linkedin_url and not customer.twitter_url">
+                                            <small class="text-muted">No social accounts</small>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-if="not customers">
+                        <p class="text-muted">No customers found for your search.</p>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
